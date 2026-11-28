@@ -1,0 +1,22 @@
+{
+  "name": "CatatUang — Keuangan Harian",
+  "short_name": "CatatUang",
+  "description": "Catat pemasukan & pengeluaran harian, otomatis masuk ke Google Sheet.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f5fb",
+  "theme_color": "#4f46e5",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Catat pengeluaran", "url": "./?add=expense" },
+    { "name": "Catat pemasukan", "url": "./?add=income" }
+  ]
+}
