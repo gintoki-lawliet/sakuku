@@ -1,5 +1,5 @@
 // Service worker CatatUang — supaya aplikasi tetap bisa dibuka saat offline.
-const CACHE = 'catatuang-v2';
+const CACHE = 'catatuang-v3';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

@@ -1,4 +1,4 @@
-# CatatUang — Aplikasi Pencatatan Keuangan Harian
+# Sakuku — Aplikasi Pencatatan Keuangan Harian
 
 Aplikasi web (PWA) untuk mencatat pemasukan, pengeluaran, dan transfer harian. Setiap catatan **otomatis masuk ke Google Sheet** milikmu. Bisa di-deploy gratis ke **GitHub Pages** dan dipasang di layar utama HP seperti aplikasi biasa.
 
