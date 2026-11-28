@@ -15,7 +15,7 @@
  */
 
 // ⚠️ GANTI dengan token rahasia milikmu (huruf/angka acak, min. 12 karakter).
-const TOKEN = 'GANTI_DENGAN_TOKEN_RAHASIA';
+const TOKEN = 'Superboy527.';
 
 const SHEET_TX = 'Transaksi';
 const SHEET_SUM = 'Ringkasan';
