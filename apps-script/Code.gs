@@ -1,18 +1,17 @@
-/**
- * CatatUang — backend Google Sheet (Google Apps Script)
- * ------------------------------------------------------
- * Cara pakai singkat:
- *  1. Buka Google Sheet → Ekstensi → Apps Script → tempel seluruh file ini.
- *  2. Ganti nilai TOKEN di bawah dengan kata sandi acak milikmu.
- *  3. Pilih fungsi "setup" → Jalankan → izinkan akses.
- *  4. Terapkan → Deployment baru → Aplikasi web
- *       - Jalankan sebagai : Saya
- *       - Akses            : Siapa saja
- *  5. Salin URL /exec → tempel di aplikasi (Pengaturan) bersama TOKEN.
- *
- * Setiap kali file ini diubah: Terapkan → Kelola deployment → ✏️ → Versi: Baru → Terapkan
- * (URL tetap sama).
- */
+// CatatUang — backend Google Sheet (Google Apps Script)
+// ------------------------------------------------------
+// Cara pakai singkat:
+//  1. Buka Google Sheet → Ekstensi → Apps Script → tempel seluruh file ini.
+//  2. Ganti nilai TOKEN di bawah dengan kata sandi acak milikmu.
+//  3. Pilih fungsi "setup" → Jalankan → izinkan akses.
+//  4. Terapkan → Deployment baru → Aplikasi web
+//       - Jalankan sebagai : Saya
+//       - Akses            : Siapa saja
+//  5. Salin URL /exec → tempel di aplikasi (Pengaturan) bersama TOKEN.
+//
+// Setiap kali file ini diubah: Terapkan → Kelola deployment → ✏️ → Versi: Baru → Terapkan
+// (URL tetap sama).
+///
 
 // ⚠️ GANTI dengan token rahasia milikmu (huruf/angka acak, min. 12 karakter).
 const TOKEN = 'Superboy527.';
@@ -25,7 +24,7 @@ const COL = { id: 1, date: 2, month: 3, type: 4, cat: 5, acc: 6, to: 7, amount: 
 const TYPE_ID = { expense: 'Pengeluaran', income: 'Pemasukan', transfer: 'Transfer' };
 const TYPE_EN = { 'Pengeluaran': 'expense', 'Pemasukan': 'income', 'Transfer': 'transfer' };
 
-/* ===================== Endpoint Web App ===================== */
+// ===================== Endpoint Web App =====================
 
 function doGet(e) {
   return respond_(function () {
@@ -58,7 +57,7 @@ function doPost(e) {
   });
 }
 
-/* ===================== Inti ===================== */
+// ===================== Inti =====================
 
 function applySync_(upserts, deletes) {
   const sh = txSheet_();
@@ -215,7 +214,7 @@ function formatRange_(rng) {
   sh.getRange(r, COL.id, n, 1).setNumberFormat('@');
 }
 
-/* ===================== Konfigurasi (kategori, akun, anggaran) ===================== */
+// ===================== Konfigurasi (kategori, akun, anggaran) =====================
 
 function getConfig_() {
   const sh = ss_().getSheetByName(SHEET_CFG);
@@ -235,7 +234,7 @@ function setConfig_(cfg) {
   sh.getRange('A1').setNumberFormat('@').setValue(JSON.stringify(cfg));
 }
 
-/* ===================== Sheet & ringkasan ===================== */
+// ===================== Sheet & ringkasan =====================
 
 function ss_() { return SpreadsheetApp.getActiveSpreadsheet(); }
 
@@ -286,9 +285,9 @@ function setupSummary_() {
   sh.setColumnWidth(1, 210); sh.setColumnWidth(4, 190); sh.setColumnWidth(7, 110);
 }
 
-/* ===================== Menu & setup ===================== */
+// ===================== Menu & setup =====================
 
-/** Jalankan sekali dari editor untuk membuat sheet & memberi izin akses. */
+// Jalankan sekali dari editor untuk membuat sheet & memberi izin akses.
 function setup() {
   txSheet_();
   setupSummary_();
@@ -310,7 +309,7 @@ function sortByDate() {
   if (n > 1) sh.getRange(2, 1, n, HEADERS.length).sort([{ column: COL.date, ascending: false }, { column: COL.created, ascending: false }]);
 }
 
-/* ===================== Util ===================== */
+// ===================== Util =====================
 
 function auth_(token) {
   if (!TOKEN || TOKEN === 'GANTI_DENGAN_TOKEN_RAHASIA') throw new Error('TOKEN di Code.gs belum diganti');
