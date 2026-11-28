@@ -194,12 +194,16 @@ function toDate_(s) {
 }
 
 function normalizeDate_(s) {
-  s = String(s || '').trim();
-  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-  if (m) return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
-  m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/); // dd/mm/yyyy
-  if (m) return m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2);
-  return '';
+  // Terima "yyyy-mm-dd" atau "dd/mm/yyyy" (pemisah - / .)
+  var parts = String(s || '').trim().split(' ')[0].split(new RegExp('[-/.]'));
+  if (parts.length !== 3) return '';
+  var a = parts.map(Number);
+  if (isNaN(a[0]) || isNaN(a[1]) || isNaN(a[2])) return '';
+  var y, m, d;
+  if (parts[0].length === 4) { y = a[0]; m = a[1]; d = a[2]; }
+  else if (parts[2].length === 4) { d = a[0]; m = a[1]; y = a[2]; }
+  else return '';
+  return y + '-' + ('0' + m).slice(-2) + '-' + ('0' + d).slice(-2);
 }
 
 function formatRange_(rng) {
